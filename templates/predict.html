@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previsioni - TilStat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/general.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="/" class="back-link">← Torna alla ricerca</a>
+            <h1>Previsioni Graduatoria 2026</h1>
+            <p class="subtitle">Analisi basata sulla regressione lineare dei dati storici</p>
+        </header>
+
+        <div class="results-card">
+            <table class="prediction-table">
+                <thead>
+                    <tr>
+                        <th>Periodo Scorrimento</th>
+                        <th>Punteggio Stimato</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in results %}
+                    <tr>
+                        <td class="period-name">{{ res.period }}</td>
+                        <td class="score-value">
+                            <span class="badge">{{ res.pred_val | round(2) }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="disclaimer">
+            <p>Nota: Queste sono stime statistiche basate su un calcolo di regressione lineare, non sono e non vogliono essere nulla di ufficiale ma solo dei possibili valori. Ho deciso di realizzare questo sito perchè questo semestre durante l'esame di "Introduction to data science" sto studiando questi argomenti e volevo fare un progetto a riguardo.</p>
+        </footer>
+    </div>
+</body>
+</html>

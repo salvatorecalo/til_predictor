@@ -1,0 +1,195 @@
+:root {
+    --red: #ff4747;
+    --white: #f8fafc;
+    --white-less-opacity: rgba(255, 255, 255, 0.05);
+    --black-opacity-04: rgba(0, 0, 0, 0.6);
+    --white-opacity-01: rgba(255, 255, 255, 0.08);
+    --white-opacity-03: rgba(255, 255, 255, 0.03);
+    --run-orange: #ED6F33;
+    --run-orange-dark: #b04c1e;
+    --black: #0f172a;
+    --light-black: #1e293b;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #020617; 
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(237, 111, 51, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(15, 23, 42, 1) 0px, transparent 50%);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 3rem 1.5rem;
+    box-sizing: border-box;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    margin: 0.5rem 0;
+    background: linear-gradient(135deg, var(--run-orange) 30%, var(--run-orange-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 1rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* --- FORM --- */
+.search_course_form {
+    background: var(--light-black);
+    border: 1px solid var(--border-subtle);
+    padding: 2.5rem;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1em;
+}
+
+select {
+    width: 100%;
+    padding: 1rem;
+    background: #0f172a;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+select:focus {
+    border-color: var(--run-orange);
+    background: #1e293b;
+}
+
+#predict-btn {
+    background: var(--run-orange);
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#predict-btn:hover {
+    background: #f1804d;
+    transform: translateY(-1px);
+}
+
+/* --- RESULTS --- */
+.results-card {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.prediction-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.prediction-table th {
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.75rem;
+    color: var(--white);
+    border-bottom: 1px solid var(--border-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.prediction-table td {
+    padding: 1.2rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 1rem;
+}
+
+.prediction-table tr td {
+    text-align: center;
+}
+
+.period-name { color: #cbd5e1; }
+
+.badge {
+    background: var(--white-less-opacity);
+    color: var(--run-orange);
+    display: flex;
+    justify-content: center;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+}
+
+.back-link {
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.back-link:hover { color: var(--run-orange); }
+
+.disclaimer {
+    margin-top: 3rem;
+    padding: 20px;
+    border-radius: 16px;
+    color: var(--white);
+    background-color: var(--red);
+    line-height: 1.5em;
+    font-size: 2srem;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 2rem; }
+    .search_course_form { padding: 1.5rem; }
+    .container { padding: 1.5rem 1rem; }
+    .prediction-table th, .prediction-table td { padding: 1rem 0.75rem; }
+}
